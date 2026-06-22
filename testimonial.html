@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Testimonials · Julia Reed Wellness</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f7f5;
+      color: #1a2e2b;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo, .nav-menu li a, .btn, .hero h1, .section-title h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #1a4f4a;
+    }
+
+    .logo span {
+      color: #2d8f85;
+      font-weight: 300;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 5%;
+      background: rgba(240, 247, 245, 0.95);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(45, 143, 133, 0.08);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+    }
+
+    .nav-menu li a {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1a2e2b;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2d8f85;
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    .nav-menu li a:hover {
+      color: #2d8f85;
+    }
+
+    .nav-menu li a.active {
+      color: #2d8f85;
+    }
+    .nav-menu li a.active::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #1a2e2b;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 74px;
+        left: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: calc(100vh - 74px);
+        background: #f0f7f5;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 40px 30px;
+        box-shadow: 4px 0 30px rgba(0, 0, 0, 0.06);
+        transition: left 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+        z-index: 999;
+        border-right: 1px solid rgba(45, 143, 133, 0.08);
+      }
+      .nav-menu.open {
+        left: 0;
+      }
+      .nav-menu li a {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+      .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+      .menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+    /* ===== TESTIMONIALS HERO ===== */
+    .testimonials-hero {
+      padding: 60px 8% 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonials-hero .tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #2d8f85;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .testimonials-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1a2e2b;
+    }
+
+    .testimonials-hero h1 .highlight {
+      color: #2d8f85;
+    }
+
+    .testimonials-hero .sub {
+      font-size: 1.05rem;
+      color: #4a6b65;
+      max-width: 550px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ===== TESTIMONIALS GRID ===== */
+    .testimonials-section {
+      padding: 20px 5% 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(45, 143, 133, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .testimonial-card .stars {
+      color: #2d8f85;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #1a2e2b;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-card .client {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-card .client .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #dce8e5;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .testimonial-card .client .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .testimonial-card .client .info h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1a2e2b;
+    }
+
+    .testimonial-card .client .info span {
+      font-size: 0.8rem;
+      color: #4a6b65;
+    }
+
+    .testimonial-card .client .info .service-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #2d8f85;
+      background: rgba(45, 143, 133, 0.06);
+      padding: 2px 12px;
+      border-radius: 20px;
+      margin-top: 2px;
+    }
+
+    /* ===== STATS BAR WITH COUNT-UP ===== */
+    .stats-bar {
+      padding: 40px 5% 50px;
+      background: #ffffff;
+      border-radius: 16px;
+      margin-top: 40px;
+    }
+
+    .stats-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stats-bar-item .number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #2d8f85;
+      font-family: 'Playfair Display', serif;
+      display: block;
+    }
+
+    .stats-bar-item .label {
+      font-size: 0.9rem;
+      color: #4a6b65;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .stats-bar-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .stats-bar-item .number {
+        font-size: 2rem;
+      }
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      padding: 70px 5%;
+      background: #1a4f4a;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 143, 133, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #f0f7f5;
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-section p {
+      color: rgba(240, 247, 245, 0.7);
+      max-width: 550px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-section .cta-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-section .btn {
+      background: #f0f7f5;
+      color: #1a4f4a;
+      padding: 14px 44px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      display: inline-block;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .cta-section .btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .cta-section .btn-outline {
+      background: transparent;
+      color: #f0f7f5;
+      border: 1px solid rgba(240, 247, 245, 0.2);
+      min-width: 200px;
+    }
+
+    .cta-section .btn-outline:hover {
+      background: rgba(240, 247, 245, 0.05);
+      border-color: #f0f7f5;
+      box-shadow: none;
+    }
+
+    @media (max-width: 768px) {
+      .cta-section .cta-buttons {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .cta-section .btn,
+      .cta-section .btn-outline {
+        width: 100%;
+        min-width: unset;
+        padding: 14px 20px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cta-section {
+        padding: 50px 5%;
+      }
+      .cta-section h2 {
+        font-size: 1.6rem;
+      }
+      .cta-section p {
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+      }
+      .cta-section .btn,
+      .cta-section .btn-outline {
+        font-size: 0.8rem;
+        padding: 12px 16px;
+      }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0d2b27;
+      color: #8aa8a2;
+      padding: 50px 5% 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+    }
+
+    .footer-brand .logo {
+      font-size: 2rem;
+      color: #f0f7f5;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 300px;
+      color: #8aa8a2;
+    }
+
+    .footer-col h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f0f7f5;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #8aa8a2;
+      transition: color 0.3s ease, transform 0.2s ease;
+      display: inline-block;
+      font-size: 0.85rem;
+    }
+
+    .footer-col ul li a:hover {
+      color: #f0f7f5;
+      transform: translateX(4px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      color: #8aa8a2;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .social-links a:hover {
+      background: #2d8f85;
+      color: #f0f7f5;
+      transform: translateY(-3px);
+      border-color: #2d8f85;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1200px;
+      margin: 0 auto;
+      font-size: 0.8rem;
+      color: #5a7e78;
+    }
+
+    .footer-bottom a {
+      color: #5a7e78;
+      transition: color 0.3s ease;
+    }
+
+    .footer-bottom a:hover {
+      color: #f0f7f5;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+      .footer-bottom-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== MENU OVERLAY (mobile) ===== -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <div class="logo">JR<span>.</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="testimonial.html" class="active">Testimonials</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking.html">Book</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== TESTIMONIALS HERO ===== -->
+  <section class="testimonials-hero">
+    <span class="tagline">Testimonials</span>
+    <h1>What My <span class="highlight">Clients Say</span></h1>
+    <p class="sub">Real stories from real people who have transformed their health and lives through holistic wellness coaching.</p>
+  </section>
+
+  <!-- ===== TESTIMONIALS GRID ===== -->
+  <section class="testimonials-section">
+    <div class="testimonials-grid">
+
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <blockquote>"Julia helped me completely transform my relationship with food and fitness. I've never felt more energized and confident in my own skin. Her approach is compassionate, practical, and truly life-changing."</blockquote>
+        <div class="client">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Sarah Mitchell" /></div>
+          <div class="info">
+            <h4>Sarah Mitchell</h4>
+            <span>Marketing Executive</span>
+            <div class="service-tag">Nutrition Coaching</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <blockquote>"I was struggling with burnout and stress. Julia guided me through a holistic approach that included mindfulness, nutrition, and movement. I'm sleeping better, thinking clearer, and feeling more balanced than ever."</blockquote>
+        <div class="client">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt="David Chen" /></div>
+          <div class="info">
+            <h4>David Chen</h4>
+            <span>Entrepreneur</span>
+            <div class="service-tag">Holistic Lifestyle Design</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <blockquote>"Working with Julia has been the best investment I've made in myself. Her holistic approach helped me lose weight, gain strength, and most importantly — feel amazing. I can't recommend her enough."</blockquote>
+        <div class="client">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="James Okonkwo" /></div>
+          <div class="info">
+            <h4>James Okonkwo</h4>
+            <span>Software Engineer</span>
+            <div class="service-tag">Fitness &amp; Movement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 4 -->
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <blockquote>"Julia's mindfulness sessions completely changed how I handle stress. I used to feel overwhelmed constantly, but now I have practical tools to stay calm and focused. She's a wonderful guide."</blockquote>
+        <div class="client">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Amina Patel" /></div>
+          <div class="info">
+            <h4>Amina Patel</h4>
+            <span>Healthcare Professional</span>
+            <div class="service-tag">Mindfulness &amp; Stress Relief</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 5 -->
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <blockquote>"The corporate wellness program Julia designed for our team has been incredible. Our staff report higher energy, better focus, and improved morale. It's been a game-changer for our company culture."</blockquote>
+        <div class="client">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Michael Stevens" /></div>
+          <div class="info">
+            <h4>Michael Stevens</h4>
+            <span>HR Director, TechCorp</span>
+            <div class="service-tag">Corporate Wellness</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 6 -->
+      <div class="testimonial-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <blockquote>"I came to Julia feeling stuck and unmotivated. She helped me set realistic goals and create a sustainable plan. Within three months, I had more energy, better sleep, and a renewed sense of purpose."</blockquote>
+        <div class="client">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=100" alt="Rachel Ndlovu" /></div>
+          <div class="info">
+            <h4>Rachel Ndlovu</h4>
+            <span>Small Business Owner</span>
+            <div class="service-tag">Holistic Lifestyle Design</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== STATS BAR WITH COUNT-UP ===== -->
+    <div class="stats-bar">
+      <div class="stats-bar-grid">
+        <div class="stats-bar-item">
+          <span class="number" data-count="98">0</span>
+          <span class="label">Client Satisfaction</span>
+        </div>
+        <div class="stats-bar-item">
+          <span class="number" data-count="500">0</span>
+          <span class="label">Clients Served</span>
+        </div>
+        <div class="stats-bar-item">
+          <span class="number" data-count="4.9">0</span>
+          <span class="label">Average Rating</span>
+        </div>
+        <div class="stats-bar-item">
+          <span class="number" data-count="10">0</span>
+          <span class="label">Years of Experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <h2>Ready to Start Your Journey?</h2>
+    <p>Join the many clients who have transformed their health and lives through holistic wellness coaching.</p>
+    <div class="cta-buttons">
+      <a href="booking.html" class="btn">Book a Free Call</a>
+      <a href="services.html" class="btn btn-outline">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">JR<span>.</span></span>
+        <p>Holistic wellness coaching for those ready to build sustainable habits, find balance, and thrive in every aspect of life.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Nutrition Coaching</a></li>
+          <li><a href="services.html">Fitness &amp; Movement</a></li>
+          <li><a href="services.html">Mindfulness &amp; Stress Relief</a></li>
+          <li><a href="services.html">Holistic Lifestyle Design</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">julia@juliareed.com</a></li>
+          <li><a href="#">+27 82 123 4567</a></li>
+          <li><a href="#">Cape Town, South Africa</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+       <span>&copy; 2026 Mabel Nwobi - TechSoftware.<br> All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPT ===== -->
+  <script>
+    // ===== COUNT-UP ANIMATION =====
+    function animateCounters() {
+      const counters = document.querySelectorAll('.stats-bar-item .number');
+      
+      counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-count'));
+        const duration = 2000;
+        const startTime = performance.now();
+        const isDecimal = target % 1 !== 0;
+        
+        if (target === 0) {
+          counter.textContent = '0';
+          return;
+        }
+
+        function updateCounter(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          
+          let current;
+          if (isDecimal) {
+            current = (eased * target).toFixed(1);
+          } else {
+            current = Math.round(eased * target);
+          }
+          
+          counter.textContent = current;
+          
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target;
+          }
+        }
+        
+        requestAnimationFrame(updateCounter);
+      });
+    }
+
+    // ===== INTERSECTION OBSERVER FOR STATS =====
+    function setupStatsObserver() {
+      const statsSection = document.querySelector('.stats-bar');
+      
+      if (!statsSection) return;
+      
+      let hasAnimated = false;
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !hasAnimated) {
+            // Reset counters to 0 before animating
+            document.querySelectorAll('.stats-bar-item .number').forEach(c => {
+              c.textContent = '0';
+            });
+            animateCounters();
+            hasAnimated = true;
+            observer.unobserve(statsSection);
+          }
+        });
+      }, { threshold: 0.3 });
+      
+      observer.observe(statsSection);
+    }
+
+    // Mobile menu
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navLinks = document.getElementById('navMenu');
+      const overlay = document.getElementById('menuOverlay');
+
+      function closeMenu() {
+        navLinks.classList.remove('open');
+        overlay.classList.remove('active');
+        if (hamburger) hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+        document.body.style.overflow = '';
+      }
+
+      function openMenu() {
+        navLinks.classList.add('open');
+        overlay.classList.add('active');
+        if (hamburger) hamburger.innerHTML = '<i class="fas fa-times"></i>';
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (hamburger) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navLinks.classList.contains('open') ? closeMenu() : openMenu();
+        });
+      }
+
+      if (overlay) {
+        overlay.addEventListener('click', closeMenu);
+      }
+
+      document.querySelectorAll('.nav-menu a, .footer a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              closeMenu();
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          } else {
+            closeMenu();
+          }
+        });
+      });
+
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 768 && navLinks.classList.contains('open')) {
+          closeMenu();
+        }
+      });
+
+      // Setup stats observer
+      setupStatsObserver();
+    });
+  </script>
+
+</body>
+</html>
